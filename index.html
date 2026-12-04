@@ -235,6 +235,20 @@
       min-height: 320px;
     }
 
+    .menu-message {
+      padding: 28px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .menu-message.error {
+      border-color: rgba(230, 100, 80, .55);
+      color: #f0b5a8;
+    }
+
     .section-title {
       margin: 28px 0 13px;
       color: var(--gold);
@@ -569,13 +583,13 @@
           height="132"
         >
       </a>
-      <p class="tagline">El placer de descubrir algo diferente.</p>
-      <p class="header-meta">FOOD &amp; COCKTAILS<br>URUBAMBA · CUSCO</p>
+      <p class="tagline" id="business-slogan">El placer de descubrir algo diferente.</p>
+      <p class="header-meta">FOOD &amp; COCKTAILS<br><span id="business-location">URUBAMBA · CUSCO</span></p>
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Una experiencia para descubrir</p>
+        <p class="eyebrow" id="business-eyebrow">Una experiencia para descubrir</p>
         <h1 id="hero-title">Sabores que guardan <em>un secreto.</em></h1>
         <p>
           Una carta creada para disfrutar, compartir y descubrir nuevas
@@ -605,12 +619,12 @@
       <main id="m" aria-live="polite"></main>
     </section>
 
-    <footer>
+    <footer id="page-footer">
       IMÁGENES REFERENCIALES PARA PRESENTACIÓN · SECRETO COCKTAIL AND FOOD · URUBAMBA
     </footer>
   </div>
 <script>
-// Cambia una URL de foto por "data:image/jpeg;base64,..." si necesitas alojar las fotos junto al HTML.
+// Las imágenes de productos se cargan desde imagen_url en Google Sheets.
 var ICONS = {
   cubiertos: '<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/>',
   copa: '<path d="M8 22h8M12 11v11M19 3l-7 8-7-8z"/>',
@@ -629,124 +643,70 @@ function icon(name, size) {
     '</svg>';
 }
 
-var PHOTOS = {
-  "Tequeños Mixtos": "https://images.unsplash.com/photo-1541014741259-de529411b96a?auto=format&fit=crop&w=700&q=80",
-  "Tacos Braseros": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=700&q=80",
-  "Secreto Anticuchero": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80",
-  "Tiradito de Trucha": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80",
-  "Ceviche de Trucha": "https://images.unsplash.com/photo-1515003197210-e0cd7184f8b6?auto=format&fit=crop&w=700&q=80",
-  "Pecado Crujiente": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=80",
-  "Burguer de la Casa": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
-  "Chuleta de Cerdo a la Parrilla": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
-  "Panceta a la BBQ": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
-  "Parrilla 3 Cortes": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=700&q=80",
-  "Uru-Trucha": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80",
-  "El Misterio del Chaufa": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80",
-  "Chicharrón de Pollo Oriental": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80",
-  "Fetuchini al Pesto": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80",
-  "Dulce Secreto": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80",
-  "Secreto Cocktail": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=80",
-  "Andean Mistery": "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=700&q=80",
-  "Lychee Bloom": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=700&q=80",
-  "Tiramisú Noir": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=80",
-  "Destilados Premium": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80"
-};
-
-var FOOD = [
-  ["Entradas", [
-    ["Tequeños Mixtos", "", 15, "cubiertos"]
-  ]],
-  ["Especiales", [
-    ["Tacos Braseros", "", 20, "cubiertos"],
-    ["Secreto Anticuchero", "", 20, "llama"],
-    ["Tiradito de Trucha", "", 22, "pez"],
-    ["Ceviche de Trucha", "", 25, "pez"]
-  ]],
-  ["Alitas", [
-    ["Pecado Crujiente", "Alitas BBQ, Alitas Acevichada, Alitas Búfalo", 20, "llama"]
-  ]],
-  ["Hamburguesa", [
-    ["Burguer de la Casa", "180g de carne, mermelada de tocino y cebolla, queso cheddar.", 22, "cubiertos"]
-  ]],
-  ["Carnes y Parrillas", [
-    ["Chuleta de Cerdo a la Parrilla", "Papa andina criolla.", 22, "llama"],
-    ["Panceta a la BBQ", "Panceta, ensalada fresca, papas andinas.", 25, "llama"],
-    ["Parrilla 3 Cortes", "Filete de res, chuleta de cerdo, pollo, chorizo, papas al chimichurri, ensalada fresca.", 32, "llama"]
-  ]],
-  ["Uru-Trucha", [
-    ["Uru-Trucha", "Filete de trucha frita, arroz, papas andinas, zarza criolla.", 28, "pez"]
-  ]],
-  ["El Misterio del Chaufa", [
-    ["El Misterio del Chaufa", "Pollo, chancho, chorizo.", 28, "bowl"]
-  ]],
-  ["Chicharrón", [
-    ["Chicharrón de Pollo Oriental", "Muslo de pollo empanizado, salsa oriental, papas andinas.", 22, "cubiertos"]
-  ]],
-  ["Pastas", [
-    ["Fetuchini al Pesto", "Con milanesa de pollo.", 25, "bowl"]
-  ]],
-  ["Postres", [
-    ["Dulce Secreto", "Crema volteada.", 10, "postre"]
-  ]]
-];
-
-var AUTOR = [
-  ["Secreto Cocktail", "Clarificado de tequila.", 27],
-  ["Andean Mistery", "Matacuy, miel de abeja, naranja.", 27],
-  ["Lychee Bloom", "Gin infusionado en lavanda, lychee y licor de violeta.", 27],
-  ["Tiramisú Noir", "Clarificado de Kahlúa, Baileys y vodka.", 30]
-];
-
-var CLASSICS = [
-  ["Pisco Sour", 20],
-  ["Chilcano", 27],
-  ["Pisco Punch", 20],
-  ["New York Sour", 20],
-  ["Negroni", 27],
-  ["Manhattan", 27],
-  ["Boulevardier", 27],
-  ["Cosmopolitan", 25],
-  ["Margarita", 27],
-  ["Mojito", 25],
-  ["Carajillo", 25],
-  ["Espresso Martini", 25],
-  ["Moscow Mule", 25],
-  ["Caipiriña", 25],
-  ["Gin & Tonic", 27]
-];
-
-var BEB = [
-  ["Cervezas", [
-    ["310 ml", 10],
-    ["620 ml", 14],
-    ["Artesanales", 18],
-    ["Corona / Heineken", 12]
-  ]],
-  ["Mocktails & Soft Drinks", [
-    ["Mara Cumango", 10],
-    ["Tangerine", 10],
-    ["Luchita", 10],
-    ["Cucumber Secret", 10],
-    ["Limonada / Chicha morada / Jugos", 10],
-    ["Té helado", 10]
-  ]],
-  ["Otras bebidas", [
-    ["Gaseosas", 5],
-    ["Aguas", 5],
-    ["Infusiones", 5],
-    ["Café pasado", 5]
-  ]]
-];
-
-var HAPPY_HOUR =
-  '<div class="happy-hour">' +
-    '<h3>HAPPY HOUR</h3>' +
-    '<p>2 x S/ 30 • Todo Pisco</p>' +
-    '<i>Comparte el momento. Descubre el secreto.</i>' +
-  '</div>';
+var API_URL = "https://script.google.com/macros/s/AKfycbyGirqfPVS2KuEhOTUh2NNzXcM2MouSCTzvEbUL5s3YtZI_Paao437BsAJbui29HtIH0Q/exec";
+var cartaAPI = null;
+var apiError = null;
+var categoriaActual = "comida";
 
 function section(title) {
-  return '<h3 class="section-title">' + title + '</h3><div class="ornament"></div>';
+  return '<h3 class="section-title">' + escapeHTML(title) + '</h3><div class="ornament"></div>';
+}
+
+function escapeHTML(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeImageURL(value) {
+  if (!value) {
+    return "";
+  }
+
+  try {
+    var url = new URL(value, window.location.href);
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return "";
+    }
+
+    if (url.hostname === "drive.google.com" || url.hostname === "docs.google.com") {
+      var filePath = url.pathname.match(/\/file\/d\/([^/]+)/);
+      var fileId = url.searchParams.get("id") || (filePath && filePath[1]);
+
+      return fileId
+        ? "https://drive.google.com/thumbnail?id=" + encodeURIComponent(fileId) + "&sz=w1000"
+        : "";
+    }
+
+    return url.href;
+  } catch (error) {
+    return "";
+  }
+}
+
+function normalizeText(value) {
+  return String(value == null ? "" : value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
+function isActive(value) {
+  return value === true || value === 1 ||
+    ["true", "1", "si", "sí", "activo"].indexOf(normalizeText(value)) !== -1;
+}
+
+function sectionForTab(tab) {
+  var sectionNames = {
+    comida: ["comida", "food"],
+    cocteles: ["cocteles", "cocktails", "cocktail"],
+    bebidas: ["bebidas", "drinks", "beverages"]
+  };
+  return sectionNames[tab] || [];
 }
 
 function showImageFallback(image) {
@@ -754,96 +714,142 @@ function showImageFallback(image) {
   wrapper.innerHTML = icon(wrapper.dataset.ic, 34);
 }
 
-function hideImage(image) {
-  image.style.display = "none";
-}
-
-function menuItem(name, description, price, iconName) {
-  var photo = PHOTOS[name]
-    ? '<img src="' + PHOTOS[name] + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer" onerror="showImageFallback(this)">'
+function menuItem(product, iconName) {
+  var name = String(product.nombre || "");
+  var imageURL = safeImageURL(product.imagen_url);
+  var photo = imageURL
+    ? '<img src="' + escapeHTML(imageURL) + '" alt="' + escapeHTML(name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="showImageFallback(this)">'
     : icon(iconName, 34);
+  var description = String(product.descripcion || "").trim();
   var descriptionMarkup = description
-    ? '<p class="item-description">' + description + '</p>'
+    ? '<p class="item-description">' + escapeHTML(description) + '</p>'
+    : "";
+  var price = Number(product.precio);
+  var priceMarkup = Number.isFinite(price)
+    ? '<p class="item-price">S/ ' + escapeHTML(price) + '</p>'
     : "";
 
   return '<article class="item">' +
-    '<div class="item-photo" data-ic="' + iconName + '">' + photo + '</div>' +
+    '<div class="item-photo" data-ic="' + escapeHTML(iconName) + '">' + photo + '</div>' +
     '<div class="item-copy">' +
-      '<h4 class="item-name">' + name + '</h4>' +
+      '<h4 class="item-name">' + escapeHTML(name) + '</h4>' +
       descriptionMarkup +
-      '<p class="item-price">S/ ' + price + '</p>' +
+      priceMarkup +
     '</div>' +
   '</article>';
 }
 
-var DRINKPHOTOS = {
-  "310 ml": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=75",
-  "620 ml": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=75",
-  "Artesanales": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=240&q=75",
-  "Corona / Heineken": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=75",
-  "Mara Cumango": "https://images.unsplash.com/photo-1513558161293-cdad00e8d5e8?auto=format&fit=crop&w=240&q=75",
-  "Tangerine": "https://images.unsplash.com/photo-1513558161293-cdad00e8d5e8?auto=format&fit=crop&w=240&q=75",
-  "Luchita": "https://images.unsplash.com/photo-1513558161293-cdad00e8d5e8?auto=format&fit=crop&w=240&q=75",
-  "Cucumber Secret": "https://images.unsplash.com/photo-1513558161293-cdad00e8d5e8?auto=format&fit=crop&w=240&q=75"
-};
-
-function drinkRow(name, price) {
-  var photo = DRINKPHOTOS[name];
-  var nameMarkup = photo
-    ? '<span class="drink-row-name"><img src="' + photo + '" alt="" referrerpolicy="no-referrer" onerror="hideImage(this)">' + name + '</span>'
-    : '<span class="drink-row-name">' + name + '</span>';
-  var formattedPrice = price < 10 ? price.toFixed(2) : price;
-
-  return '<div class="drink-row">' + nameMarkup + '<b>S/ ' + formattedPrice + '</b></div>';
+function categoryIcon(tab) {
+  if (tab === "cocteles") {
+    return "copa";
+  }
+  if (tab === "bebidas") {
+    return "cerveza";
+  }
+  return "cubiertos";
 }
 
-var VIEWS = {
-  comida: function() {
-    return FOOD.map(function(category) {
-      var items = category[1].map(function(item) {
-        return menuItem(item[0], item[1], item[2], item[3]);
-      }).join("");
+function renderApiSection(tab) {
+  var sectionNames = sectionForTab(tab);
+  var products = cartaAPI.productos.filter(function(product) {
+    var productSection = normalizeText(product.seccion || product.seccion_padre);
+    return isActive(product.disponible) && sectionNames.indexOf(productSection) !== -1;
+  }).sort(function(first, second) {
+    return Number(first.orden || 0) - Number(second.orden || 0);
+  });
+  var categories = cartaAPI.categorias.filter(function(category) {
+    return isActive(category.activa) &&
+      sectionNames.indexOf(normalizeText(category.seccion_padre)) !== -1;
+  }).sort(function(first, second) {
+    return Number(first.orden_visual || 0) - Number(second.orden_visual || 0);
+  });
+  var sectionHasCategories = cartaAPI.categorias.some(function(category) {
+    return sectionNames.indexOf(normalizeText(category.seccion_padre)) !== -1;
+  });
 
-      return section(category[0]) + '<div class="items">' + items + '</div>';
-    }).join("");
-  },
-  cocteles: function() {
-    var signatureCocktails = AUTOR.map(function(item) {
-      return menuItem(item[0], item[1], item[2], "copa");
-    }).join("");
-    var classics = CLASSICS.map(function(item) {
-      return drinkRow(item[0], item[1]);
-    }).join("");
-
-    return section("Secretos de Autor") +
-      '<div class="items">' + signatureCocktails + '</div>' +
-      section("Cócteles Clásicos") +
-      classics +
-      '<p class="note">Gin &amp; Tonic: botánicos a elección.</p>' +
-      section("Destilados Premium") +
-      menuItem("Destilados Premium", "Selecciona tu destilado favorito.", 35, "whisky") +
-      HAPPY_HOUR;
-  },
-  bebidas: function() {
-    return BEB.map(function(category) {
-      var drinks = category[1].map(function(item) {
-        return drinkRow(item[0], item[1]);
-      }).join("");
-
-      return section(category[0]) + drinks;
-    }).join("") + HAPPY_HOUR;
-  },
-  info: function() {
-    return '<div class="info">' +
-      '<img class="info-logo" src="Logotipo%20dorado%20de%20Secreto.png" alt="Secreto Cocktail and Food" width="220" height="117">' +
-      '<p>Food &amp; Cocktails · Urubamba</p>' +
-      '<p>@secreto.cocktail</p>' +
-      '<p class="tag">Secreto… más que un cocktail, una experiencia.</p>' +
-      '<a class="btn" href="#">Seguir en Instagram</a>' +
-      '<a class="btn outline" href="#">Cómo llegar</a>' +
-    '</div>';
+  if (!categories.length && products.length && !sectionHasCategories) {
+    var seenCategories = {};
+    categories = products.reduce(function(result, product) {
+      var name = String(product.categoria || "").trim();
+      var key = normalizeText(name);
+      if (name && !seenCategories[key]) {
+        seenCategories[key] = true;
+        result.push({ nombre_categoria: name, orden_visual: product.orden || 0 });
+      }
+      return result;
+    }, []);
   }
-};
+
+  if (!categories.length) {
+    return '<p class="menu-message">Aún no hay categorías activas en esta sección.</p>';
+  }
+
+  return categories.map(function(category) {
+    var categoryName = String(category.nombre_categoria || "").trim();
+    var categoryProducts = products.filter(function(product) {
+      return normalizeText(product.categoria) === normalizeText(categoryName);
+    });
+    var productsMarkup = categoryProducts.length
+      ? '<div class="items">' + categoryProducts.map(function(product) {
+          return menuItem(product, categoryIcon(tab));
+        }).join("") + '</div>'
+      : '<p class="menu-message">Aún no hay productos disponibles en esta categoría.</p>';
+
+    return section(categoryName) + productsMarkup;
+  }).join("");
+}
+
+function isConfigured(value) {
+  var text = String(value == null ? "" : value).trim();
+  return text !== "" && !(/^\(.*\)$/.test(text));
+}
+
+function renderContact() {
+  var config = cartaAPI && cartaAPI.configuracion ? cartaAPI.configuracion : {};
+  var phone = String(config.whatsapp_pedidos || "").replace(/\D/g, "");
+  var address = isConfigured(config.direccion_exacta) ? String(config.direccion_exacta).trim() : "";
+  var hours = isConfigured(config.horario_atencion) ? String(config.horario_atencion).trim() : "";
+  var contactDetails = "";
+  var contactButtons = '<a class="btn" href="https://instagram.com/secreto.cocktail" target="_blank" rel="noopener noreferrer">Seguir en Instagram</a>';
+
+  if (/^\d{8,15}$/.test(phone)) {
+    contactDetails += '<p>Pedidos por WhatsApp: ' + escapeHTML(config.whatsapp_pedidos) + '</p>';
+    contactButtons += '<a class="btn outline" href="https://wa.me/' + phone + '" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>';
+  }
+
+  if (address) {
+    contactDetails += '<p>' + escapeHTML(address) + '</p>';
+    contactButtons += '<a class="btn outline" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(address) + '" target="_blank" rel="noopener noreferrer">Cómo llegar</a>';
+  }
+
+  if (hours) {
+    contactDetails += '<p>Horario: ' + escapeHTML(hours) + '</p>';
+  }
+
+  return '<div class="info">' +
+    '<img class="info-logo" src="Logotipo%20dorado%20de%20Secreto.png" alt="Secreto Cocktail and Food" width="220" height="117">' +
+    '<p>' + escapeHTML(config.nombre_negocio || "Secreto Cocktail and Food") + ' · ' +
+      escapeHTML(config.ubicacion || "Urubamba · Cusco") + '</p>' +
+    '<p>@secreto.cocktail</p>' +
+    contactDetails +
+    '<p class="tag">' + escapeHTML(config.eslogan_principal || "Secreto… más que un cocktail, una experiencia.") + '</p>' +
+    contactButtons +
+  '</div>';
+}
+
+function renderCategory(tab) {
+  if (tab === "info") {
+    return renderContact();
+  }
+  if (apiError) {
+    return '<p class="menu-message error">No se pudo cargar la carta desde Google Sheets. Comprueba la conexión e inténtalo de nuevo.</p>' +
+      '<button class="btn" type="button" id="retry-loading">Reintentar</button>';
+  }
+  if (!cartaAPI) {
+    return '<p class="menu-message">Cargando la carta…</p>';
+  }
+  return renderApiSection(tab);
+}
 
 var TABS = [
   ["comida", "cubiertos", "Comida"],
@@ -855,13 +861,90 @@ var nav = document.getElementById("n");
 var menu = document.getElementById("m");
 
 function showCategory(category) {
-  menu.innerHTML = VIEWS[category]();
+  categoriaActual = category;
+  menu.innerHTML = renderCategory(category);
 
   Array.prototype.forEach.call(nav.children, function(button) {
     var isActive = button.dataset.category === category;
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
+
+  var retryButton = document.getElementById("retry-loading");
+  if (retryButton) {
+    retryButton.addEventListener("click", cargarCarta);
+  }
+}
+
+function updateBusinessConfig(config) {
+  var name = String(config.nombre_negocio || "Secreto Cocktail and Food");
+  var slogan = String(config.eslogan_principal || "El placer de descubrir algo diferente.");
+  var location = String(config.ubicacion || "URUBAMBA · CUSCO");
+
+  document.title = name + " · Carta";
+  document.getElementById("business-slogan").textContent = slogan;
+  document.getElementById("business-location").textContent = location;
+  document.getElementById("page-footer").textContent =
+    "IMÁGENES REFERENCIALES PARA PRESENTACIÓN · " + name + " · " + location;
+}
+
+function cargarDatosJSONP() {
+  return new Promise(function(resolve, reject) {
+    var callbackName = "secretoAppsScriptCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 1000000);
+    var script = document.createElement("script");
+    var timeout = window.setTimeout(function() {
+      cleanup();
+      reject(new Error("Tiempo de espera agotado al cargar la carta."));
+    }, 15000);
+
+    function cleanup() {
+      window.clearTimeout(timeout);
+      delete window[callbackName];
+      script.onerror = null;
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+    }
+
+    window[callbackName] = function(data) {
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error("No se pudo cargar la respuesta JSONP de Apps Script."));
+    };
+
+    var url = new URL(API_URL);
+    url.searchParams.set("callback", callbackName);
+    script.src = url.toString();
+    script.async = true;
+    document.head.appendChild(script);
+  });
+}
+
+async function cargarCarta() {
+  apiError = null;
+  showCategory(categoriaActual);
+
+  try {
+    var data = await cargarDatosJSONP();
+    if (!data || data.status !== "ok" ||
+        !Array.isArray(data.categorias) || !Array.isArray(data.productos)) {
+      throw new Error("La respuesta no contiene el formato esperado (configuracion, categorias y productos).");
+    }
+
+    cartaAPI = data;
+    apiError = null;
+    updateBusinessConfig(data.configuracion || {});
+  } catch (error) {
+    console.error("Error al cargar la carta desde Apps Script:", error);
+    apiError = error;
+  }
+
+  showCategory(categoriaActual);
 }
 
 TABS.forEach(function(tab) {
@@ -877,4 +960,5 @@ TABS.forEach(function(tab) {
 });
 
 showCategory("comida");
+cargarCarta();
 </script></body></html>
