@@ -1,101 +1,880 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#171713">
-    <meta name="description" content="Secreto Cocktail and Food: cócteles de autor, cocina para compartir y noches para recordar.">
-    <title>Secreto — Cocktail and Food</title>
-    <link rel="icon" href="images/cocktail.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="wordmark" href="#inicio" aria-label="Secreto, inicio">
-        <span class="wordmark-mark" aria-hidden="true">S</span>
-        <span>SECRETO<small>COCKTAIL AND FOOD</small></span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>Secreto Cocktail and Food · Carta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --cream: #f8f6e7;
+      --muted: #b9b4a5;
+      --line: rgba(212, 175, 55, .24);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #080808;
+      color: var(--cream);
+      font-family: var(--sans);
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    .site {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% -10%, #30250a 0, #111 36%, #080808 72%);
+    }
+
+    .topbar,
+    .hero,
+    .menu-wrap {
+      width: min(100%, 1240px);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 34px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      flex: 0 1 260px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: min(100%, 250px);
+      height: auto;
+    }
+
+    .tagline {
+      color: #eee5cb;
+      font: italic 14px var(--serif);
+      text-align: center;
+    }
+
+    .header-meta {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .12em;
+      line-height: 1.8;
+      text-align: right;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 34px;
+      padding: 42px 34px 32px;
+    }
+
+    .eyebrow {
+      margin-bottom: 13px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 600px;
+      font: 500 clamp(34px, 5vw, 58px)/1.06 var(--serif);
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-copy p {
+      max-width: 510px;
+      margin-top: 16px;
+      color: #c6c0b1;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .hero-cta,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #b8922a, var(--gold), #b8922a);
+      color: #090909;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-cta {
+      margin-top: 22px;
+      padding: 12px 22px;
+      letter-spacing: .08em;
+    }
+
+    .hero-photo {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .45);
+      border-radius: 18px;
+      background: #211b0d;
+    }
+
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.78);
+    }
+
+    .hero-photo::after {
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .72));
+      content: "";
+    }
+
+    .hero-caption {
+      position: absolute;
+      z-index: 1;
+      bottom: 20px;
+      left: 22px;
+      color: #fff;
+      font: italic 19px var(--serif);
+    }
+
+    .menu-wrap {
+      padding: 10px 34px 60px;
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .menu-head h2 {
+      color: var(--gold);
+      font: 500 30px var(--serif);
+    }
+
+    .menu-head p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .category-nav button {
+      padding: 11px 19px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: #14130f;
+      color: #d8d1bd;
+      cursor: pointer;
+      font-size: 11px;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .category-nav button span {
+      display: inline-flex;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .category-nav button svg {
+      stroke: currentColor;
+    }
+
+    .category-nav button.is-active,
+    .category-nav button:hover,
+    .category-nav button:focus-visible {
+      border-color: var(--gold);
+      outline-color: var(--gold);
+      background: var(--gold);
+      color: #090909;
+    }
+
+    main {
+      min-height: 320px;
+    }
+
+    .section-title {
+      margin: 28px 0 13px;
+      color: var(--gold);
+      font: 500 19px var(--serif);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .ornament {
+      height: 1px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: .55;
+    }
+
+    .items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 15px;
+      padding: 12px;
+      border: 1px solid rgba(212, 175, 55, .14);
+      border-radius: 14px;
+      background: linear-gradient(120deg, #171612, #10100e);
+      transition: transform .2s, border-color .2s;
+    }
+
+    .item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, .55);
+    }
+
+    .item-photo {
+      display: grid;
+      flex: 0 0 112px;
+      width: 112px;
+      height: 104px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .35);
+      border-radius: 10px;
+      background: #201b0d;
+    }
+
+    .item-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      color: #fff;
+      font: 500 17px var(--serif);
+    }
+
+    .item-description {
+      margin-top: 5px;
+      color: #bcb7a9;
+      font-size: 11px;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .item-price {
+      margin-top: 8px;
+      color: var(--gold);
+      font: 500 16px var(--serif);
+    }
+
+    .drink-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 4px;
+      border-bottom: 1px solid rgba(212, 175, 55, .13);
+      font: 500 15px var(--serif);
+    }
+
+    .drink-row-name {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 10px;
+    }
+
+    .drink-row-name img {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 44px;
+      border: 1px solid rgba(212, 175, 55, .35);
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .drink-row b {
+      flex: 0 0 auto;
+      color: var(--gold);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .note {
+      margin: 12px 0;
+      color: var(--gold);
+      font: italic 13px var(--serif);
+    }
+
+    .happy-hour {
+      max-width: 560px;
+      margin-top: 32px;
+      padding: 20px;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      background: linear-gradient(120deg, #211a08, #0c0c0b);
+      text-align: center;
+    }
+
+    .happy-hour h3 {
+      color: var(--gold);
+      font: 500 22px var(--serif);
+      letter-spacing: .2em;
+    }
+
+    .happy-hour p {
+      margin: 7px 0;
+      font: 500 20px var(--serif);
+    }
+
+    .happy-hour i {
+      color: #d7c58e;
+      font: italic 13px var(--serif);
+    }
+
+    .info {
+      max-width: 560px;
+      margin: 30px auto;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #111;
+      font-size: 13px;
+      line-height: 2;
+      text-align: center;
+    }
+
+    .info-logo {
+      display: block;
+      width: min(100%, 220px);
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .info .tag {
+      margin: 16px 0;
+    }
+
+    .btn {
+      margin: 10px 5px;
+      padding: 11px 20px;
+    }
+
+    .btn.outline {
+      border: 1px solid var(--gold);
+      background: none;
+      color: var(--gold);
+    }
+
+    footer {
+      padding: 22px;
+      border-top: 1px solid var(--line);
+      color: #8f897a;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        justify-content: center;
+        padding: 14px 18px;
+      }
+
+      .brand {
+        flex-basis: auto;
+      }
+
+      .brand-logo {
+        width: min(52vw, 210px);
+      }
+
+      .tagline,
+      .header-meta {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px 18px 22px;
+      }
+
+      .hero-photo {
+        grid-row: 1;
+        height: clamp(180px, 58vw, 260px);
+      }
+
+      .hero h1 {
+        font-size: clamp(36px, 10vw, 44px);
+      }
+
+      .menu-wrap {
+        padding: 12px 16px 38px;
+      }
+
+      .menu-head {
+        display: block;
+      }
+
+      .menu-head p {
+        margin-top: 6px;
+      }
+
+      .category-nav {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding: 9px 0 12px;
+        background: #090909;
+      }
+
+      .category-nav button {
+        min-width: 0;
+        padding: 9px 3px;
+        border-radius: 10px;
+        font-size: clamp(9px, 2.8vw, 11px);
+      }
+
+      .category-nav button span {
+        display: flex;
+        justify-content: center;
+        margin: 0 0 4px;
+      }
+
+      .items {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .item {
+        gap: 12px;
+        padding: 9px;
+      }
+
+      .item-photo {
+        flex-basis: 94px;
+        width: 94px;
+        height: 92px;
+      }
+
+      .item-name {
+        font-size: 16px;
+      }
+
+      .section-title {
+        margin-top: 24px;
+        font-size: 17px;
+      }
+
+      .drink-row {
+        font-size: 14px;
+      }
+
+      .info {
+        padding: 22px 16px;
+      }
+
+      footer {
+        padding: 18px 16px;
+        font-size: 9px;
+        line-height: 1.8;
+      }
+    }
+
+    @media (min-width: 761px) and (max-width: 1050px) {
+      .items {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 22px;
+      }
+
+      .hero-photo {
+        height: 250px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Secreto Cocktail and Food, inicio">
+        <img
+          class="brand-logo"
+          src="Logotipo%20dorado%20de%20Secreto.png"
+          alt="Secreto Cocktail and Food"
+          width="250"
+          height="132"
+        >
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
-        <span></span><span></span>
-      </button>
-      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-        <a href="#historia">La idea</a>
-        <a href="#carta">La propuesta</a>
-        <a class="nav-cta" href="#encuentro">Descúbrenos <span aria-hidden="true">↗</span></a>
-      </nav>
+      <p class="tagline">El placer de descubrir algo diferente.</p>
+      <p class="header-meta">FOOD &amp; COCKTAILS<br>URUBAMBA · CUSCO</p>
     </header>
 
-    <main>
-      <section class="hero" id="inicio">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Un lugar fuera de lo común</p>
-          <h1>Hay noches<br>que guardan <em>un secreto.</em></h1>
-          <p class="hero-description">Cócteles con carácter, cocina para compartir y ese momento en que la noche recién empieza.</p>
-          <a class="text-link" href="#historia">Entra y descubre <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-art">
-          <div class="art-glow"></div>
-          <img src="images/cocktail.svg" alt="Ilustración de un cóctel de autor con cítricos">
-          <span class="art-caption">HECHO PARA<br>COMPARTIR</span>
-        </div>
-        <div class="hero-side-note" aria-hidden="true">BUENAS NOCHES, MEJORES HISTORIAS</div>
-        <span class="hero-index" aria-hidden="true">01 / 03</span>
-      </section>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Una experiencia para descubrir</p>
+        <h1 id="hero-title">Sabores que guardan <em>un secreto.</em></h1>
+        <p>
+          Una carta creada para disfrutar, compartir y descubrir nuevas
+          combinaciones. Explora nuestra selección de platos, cócteles y bebidas.
+        </p>
+        <a class="hero-cta" href="#carta">EXPLORAR LA CARTA</a>
+      </div>
+      <div class="hero-photo">
+        <img
+          src="portada.png"
+          alt="Ambiente cálido de restaurante"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+        <p class="hero-caption">El secreto está en cada detalle.</p>
+      </div>
+    </section>
 
-      <section class="intro section-wrap" id="historia">
-        <p class="eyebrow"><span></span> La idea detrás de Secreto</p>
-        <div class="intro-content">
-          <h2>Un brindis sin<br>necesidad de <em>motivo.</em></h2>
-          <div class="intro-text">
-            <p>Creemos en las buenas conversaciones, los sabores que sorprenden y las mesas donde siempre cabe alguien más.</p>
-            <p>Secreto reúne coctelería y cocina en una propuesta pensada para disfrutar sin mirar el reloj.</p>
-          </div>
+    <section class="menu-wrap" id="carta" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <div>
+          <h2 id="menu-title">Nuestra carta</h2>
+          <p>Elige una categoría y descubre tu próximo favorito.</p>
         </div>
-      </section>
+      </div>
+      <nav class="category-nav" id="n" aria-label="Categorías de la carta"></nav>
+      <main id="m" aria-live="polite"></main>
+    </section>
 
-      <section class="offering" id="carta">
-        <div class="offering-heading section-wrap">
-          <div>
-            <p class="eyebrow"><span></span> Para dejarse llevar</p>
-            <h2>Dos maneras<br>de perder <em>la hora.</em></h2>
-          </div>
-          <p>Sabores que se encuentran, se mezclan y se disfrutan mejor en buena compañía.</p>
-        </div>
-        <div class="offering-grid">
-          <article class="offering-card cocktail-card">
-            <img src="images/cocktail.svg" alt="" loading="lazy">
-            <div class="card-copy">
-              <span class="card-number">01 — BARRA</span>
-              <h3>Cócteles<br>con intención.</h3>
-              <p>Clásicos con un giro y creaciones para brindar a tu manera.</p>
-              <a href="#encuentro" aria-label="Conoce la propuesta de coctelería">Explorar <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="offering-card food-card">
-            <img src="images/food.svg" alt="" loading="lazy">
-            <div class="card-copy">
-              <span class="card-number">02 — MESA</span>
-              <h3>Algo rico<br>al centro.</h3>
-              <p>Platos para compartir, probar un poco de todo y pedir otra ronda.</p>
-              <a href="#encuentro" aria-label="Conoce la propuesta de cocina">Explorar <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="closing section-wrap" id="encuentro">
-        <p class="eyebrow"><span></span> La noche es joven</p>
-        <h2>Lo mejor está<br>por <em>descubrir.</em></h2>
-        <p class="closing-note">Secreto Cocktail and Food<br>Una buena historia empieza con un brindis.</p>
-        <a class="round-link" href="#inicio" aria-label="Volver al inicio">↑</a>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <a class="footer-brand" href="#inicio">SECRETO<span>®</span></a>
-      <p>COCKTAIL AND FOOD</p>
-      <p>© <span id="year"></span> SECRETO. HECHO PARA COMPARTIR.</p>
+    <footer>
+      IMÁGENES REFERENCIALES PARA PRESENTACIÓN · SECRETO COCKTAIL AND FOOD · URUBAMBA
     </footer>
-  </body>
-</html>
+  </div>
+<script>
+// Cambia una URL de foto por "data:image/jpeg;base64,..." si necesitas alojar las fotos junto al HTML.
+var ICONS = {
+  cubiertos: '<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zM21 15v7"/>',
+  copa: '<path d="M8 22h8M12 11v11M19 3l-7 8-7-8z"/>',
+  cerveza: '<path d="M17 11h1a3 3 0 0 1 0 6h-1M9 12v6M13 12v6M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8M4 8h14V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/>',
+  llama: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.150.4-2.300 1-3a2.500 2.500 0 0 0 2.500 2.500z"/>',
+  pez: '<path d="M3 8l4 4-4 4zM7 12c2-4 7-5 13 0-6 5-11 4-13 0z"/><circle cx="16" cy="11.500" r=".6"/>',
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0zM8 21h8M8 7c0-1.500 1-1.500 1-3M13 7c0-1.500 1-1.500 1-3"/>',
+  postre: '<path d="M3 21h18M4 21v-8h16v8M4 13c2-2 3 2 5 0s3 2 5 0 3 2 6 0M12 9V6"/>',
+  whisky: '<path d="M6 3h12l-1.500 17a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1zM6.800 10h10.400"/>',
+  estrella: '<path d="M12 2l2.200 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z"/>'
+};
+
+function icon(name, size) {
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+    ICONS[name] +
+    '</svg>';
+}
+
+var PHOTOS = {
+  "Tequeños Mixtos": "https://images.unsplash.com/photo-1541014741259-de529411b96a?auto=format&fit=crop&w=700&q=80",
+  "Tacos Braseros": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=700&q=80",
+  "Secreto Anticuchero": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80",
+  "Tiradito de Trucha": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80",
+  "Ceviche de Trucha": "https://images.unsplash.com/photo-1515003197210-e0cd7184f8b6?auto=format&fit=crop&w=700&q=80",
+  "Pecado Crujiente": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=80",
+  "Burguer de la Casa": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
+  "Chuleta de Cerdo a la Parrilla": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
+  "Panceta a la BBQ": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
+  "Parrilla 3 Cortes": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=700&q=80",
+  "Uru-Trucha": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80",
+  "El Misterio del Chaufa": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80",
+  "Chicharrón de Pollo Oriental": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80",
+  "Fetuchini al Pesto": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80",
+  "Dulce Secreto": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80",
+  "Secreto Cocktail": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=80",
+  "Andean Mistery": "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=700&q=80",
+  "Lychee Bloom": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=700&q=80",
+  "Tiramisú Noir": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=80",
+  "Destilados Premium": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80"
+};
+
+var FOOD = [
+  ["Entradas", [
+    ["Tequeños Mixtos", "", 15, "cubiertos"]
+  ]],
+  ["Especiales", [
+    ["Tacos Braseros", "", 20, "cubiertos"],
+    ["Secreto Anticuchero", "", 20, "llama"],
+    ["Tiradito de Trucha", "", 22, "pez"],
+    ["Ceviche de Trucha", "", 25, "pez"]
+  ]],
+  ["Alitas", [
+    ["Pecado Crujiente", "Alitas BBQ, Alitas Acevichada, Alitas Búfalo", 20, "llama"]
+  ]],
+  ["Hamburguesa", [
+    ["Burguer de la Casa", "180g de carne, mermelada de tocino y cebolla, queso cheddar.", 22, "cubiertos"]
+  ]],
+  ["Carnes y Parrillas", [
+    ["Chuleta de Cerdo a la Parrilla", "Papa andina criolla.", 22, "llama"],
+    ["Panceta a la BBQ", "Panceta, ensalada fresca, papas andinas.", 25, "llama"],
+    ["Parrilla 3 Cortes", "Filete de res, chuleta de cerdo, pollo, chorizo, papas al chimichurri, ensalada fresca.", 32, "llama"]
+  ]],
+  ["Uru-Trucha", [
+    ["Uru-Trucha", "Filete de trucha frita, arroz, papas andinas, zarza criolla.", 28, "pez"]
+  ]],
+  ["El Misterio del Chaufa", [
+    ["El Misterio del Chaufa", "Pollo, chancho, chorizo.", 28, "bowl"]
+  ]],
+  ["Chicharrón", [
+    ["Chicharrón de Pollo Oriental", "Muslo de pollo empanizado, salsa oriental, papas andinas.", 22, "cubiertos"]
+  ]],
+  ["Pastas", [
+    ["Fetuchini al Pesto", "Con milanesa de pollo.", 25, "bowl"]
+  ]],
+  ["Postres", [
+    ["Dulce Secreto", "Crema volteada.", 10, "postre"]
+  ]]
+];
+
+var AUTOR = [
+  ["Secreto Cocktail", "Clarificado de tequila.", 27],
+  ["Andean Mistery", "Matacuy, miel de abeja, naranja.", 27],
+  ["Lychee Bloom", "Gin infusionado en lavanda, lychee y licor de violeta.", 27],
+  ["Tiramisú Noir", "Clarificado de Kahlúa, Baileys y vodka.", 30]
+];
+
+var CLASSICS = [
+  ["Pisco Sour", 20],
+  ["Chilcano", 27],
+  ["Pisco Punch", 20],
+  ["New York Sour", 20],
+  ["Negroni", 27],
+  ["Manhattan", 27],
+  ["Boulevardier", 27],
+  ["Cosmopolitan", 25],
+  ["Margarita", 27],
+  ["Mojito", 25],
+  ["Carajillo", 25],
+  ["Espresso Martini", 25],
+  ["Moscow Mule", 25],
+  ["Caipiriña", 25],
+  ["Gin & Tonic", 27]
+];
+
+var BEB = [
+  ["Cervezas", [
+    ["310 ml", 10],
+    ["620 ml", 14],
+    ["Artesanales", 18],
+    ["Corona / Heineken", 12]
+  ]],
+  ["Mocktails & Soft Drinks", [
+    ["Mara Cumango", 10],
+    ["Tangerine", 10],
+    ["Luchita", 10],
+    ["Cucumber Secret", 10],
+    ["Limonada / Chicha morada / Jugos", 10],
+    ["Té helado", 10]
+  ]],
+  ["Otras bebidas", [
+    ["Gaseosas", 5],
+    ["Aguas", 5],
+    ["Infusiones", 5],
+    ["Café pasado", 5]
+  ]]
+];
+
+var HAPPY_HOUR =
+  '<div class="happy-hour">' +
+    '<h3>HAPPY HOUR</h3>' +
+    '<p>2 x S/ 30 • Todo Pisco</p>' +
+    '<i>Comparte el momento. Descubre el secreto.</i>' +
+  '</div>';
+
+function section(title) {
+  return '<h3 class="section-title">' + title + '</h3><div class="ornament"></div>';
+}
+
+function showImageFallback(image) {
+  var wrapper = image.parentNode;
+  wrapper.innerHTML = icon(wrapper.dataset.ic, 34);
+}
+
+function hideImage(image) {
+  image.style.display = "none";
+}
+
+function menuItem(name, description, price, iconName) {
+  var photo = PHOTOS[name]
+    ? '<img src="' + PHOTOS[name] + '" alt="' + name + '" loading="lazy" referrerpolicy="no-referrer" onerror="showImageFallback(this)">'
+    : icon(iconName, 34);
+  var descriptionMarkup = description
+    ? '<p class="item-description">' + description + '</p>'
+    : "";
+
+  return '<article class="item">' +
+    '<div class="item-photo" data-ic="' + iconName + '">' + photo + '</div>' +
+    '<div class="item-copy">' +
+      '<h4 class="item-name">' + name + '</h4>' +
+      descriptionMarkup +
+      '<p class="item-price">S/ ' + price + '</p>' +
+    '</div>' +
+  '</article>';
+}
+
+var DRINKPHOTOS = {
+  "310 ml": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=75",
+  "620 ml": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=75",
+  "Artesanales": "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=240&q=75",
+  "Corona / Heineken": "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=75",
+  "Mara Cumango": "https://images.unsplash.com/photo-1513558161293-cdad00e8d5e8?auto=format&fit=crop&w=240&q=75",
+  "Tangerine": "https://images.unsplash.com/photo-1513558161293-cdad00e8d5e8?auto=format&fit=crop&w=240&q=75",
+  "Luchita": "https://images.unsplash.com/photo-1513558161293-cdad00e8d5e8?auto=format&fit=crop&w=240&q=75",
+  "Cucumber Secret": "https://images.unsplash.com/photo-1513558161293-cdad00e8d5e8?auto=format&fit=crop&w=240&q=75"
+};
+
+function drinkRow(name, price) {
+  var photo = DRINKPHOTOS[name];
+  var nameMarkup = photo
+    ? '<span class="drink-row-name"><img src="' + photo + '" alt="" referrerpolicy="no-referrer" onerror="hideImage(this)">' + name + '</span>'
+    : '<span class="drink-row-name">' + name + '</span>';
+  var formattedPrice = price < 10 ? price.toFixed(2) : price;
+
+  return '<div class="drink-row">' + nameMarkup + '<b>S/ ' + formattedPrice + '</b></div>';
+}
+
+var VIEWS = {
+  comida: function() {
+    return FOOD.map(function(category) {
+      var items = category[1].map(function(item) {
+        return menuItem(item[0], item[1], item[2], item[3]);
+      }).join("");
+
+      return section(category[0]) + '<div class="items">' + items + '</div>';
+    }).join("");
+  },
+  cocteles: function() {
+    var signatureCocktails = AUTOR.map(function(item) {
+      return menuItem(item[0], item[1], item[2], "copa");
+    }).join("");
+    var classics = CLASSICS.map(function(item) {
+      return drinkRow(item[0], item[1]);
+    }).join("");
+
+    return section("Secretos de Autor") +
+      '<div class="items">' + signatureCocktails + '</div>' +
+      section("Cócteles Clásicos") +
+      classics +
+      '<p class="note">Gin &amp; Tonic: botánicos a elección.</p>' +
+      section("Destilados Premium") +
+      menuItem("Destilados Premium", "Selecciona tu destilado favorito.", 35, "whisky") +
+      HAPPY_HOUR;
+  },
+  bebidas: function() {
+    return BEB.map(function(category) {
+      var drinks = category[1].map(function(item) {
+        return drinkRow(item[0], item[1]);
+      }).join("");
+
+      return section(category[0]) + drinks;
+    }).join("") + HAPPY_HOUR;
+  },
+  info: function() {
+    return '<div class="info">' +
+      '<img class="info-logo" src="Logotipo%20dorado%20de%20Secreto.png" alt="Secreto Cocktail and Food" width="220" height="117">' +
+      '<p>Food &amp; Cocktails · Urubamba</p>' +
+      '<p>@secreto.cocktail</p>' +
+      '<p class="tag">Secreto… más que un cocktail, una experiencia.</p>' +
+      '<a class="btn" href="#">Seguir en Instagram</a>' +
+      '<a class="btn outline" href="#">Cómo llegar</a>' +
+    '</div>';
+  }
+};
+
+var TABS = [
+  ["comida", "cubiertos", "Comida"],
+  ["cocteles", "copa", "Cócteles"],
+  ["bebidas", "cerveza", "Bebidas"],
+  ["info", "estrella", "Contacto"]
+];
+var nav = document.getElementById("n");
+var menu = document.getElementById("m");
+
+function showCategory(category) {
+  menu.innerHTML = VIEWS[category]();
+
+  Array.prototype.forEach.call(nav.children, function(button) {
+    var isActive = button.dataset.category === category;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+TABS.forEach(function(tab) {
+  var button = document.createElement("button");
+  button.type = "button";
+  button.dataset.category = tab[0];
+  button.innerHTML = "<span>" + icon(tab[1], 22) + "</span>" + tab[2];
+  button.setAttribute("aria-pressed", "false");
+  button.addEventListener("click", function() {
+    showCategory(tab[0]);
+  });
+  nav.appendChild(button);
+});
+
+showCategory("comida");
+</script></body></html>
